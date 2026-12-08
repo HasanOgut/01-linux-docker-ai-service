@@ -1,0 +1,21 @@
+# Python & Sanal Ortam
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+.pytest_cache/
+
+# Ortam Değişkenleri ve Gizli Anahtarlar
+.env
+
+# Model Ağırlıkları ve Üretilen Rapor Çıktıları
+models/*.pt
+models/*.pth
+models/*.onnx
+system_monitor/reports/*.json
+
+# İşletim Sistemi ve IDE
+.DS_Store
+.vscode/
+.idea/
