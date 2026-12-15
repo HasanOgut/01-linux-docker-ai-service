@@ -1,0 +1,13 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.git/
+.gitignore
+system_monitor/reports/*.json
+models/*.pt
+models/*.pth
+models/*.onnx
+.vscode/
+.idea/
