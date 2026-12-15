@@ -1,0 +1,23 @@
+services:
+  ai-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: edge-ai-service:0.1.0
+    container_name: edge-ai-service
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_NAME=Edge AI Image Classification Service
+      - APP_VERSION=0.1.0
+      - MAX_UPLOAD_SIZE_BYTES=5242880
+      - TOP_K_PREDICTIONS=3
+    volumes:
+      - ./system_monitor/reports:/app/system_monitor/reports
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
